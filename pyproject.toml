@@ -1,0 +1,40 @@
+[project]
+name = "llm-from-scratch"
+version = "0.1.0"
+description = "A GPT-style language model trained from scratch in PyTorch."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license-files = ["LICENSE.txt"]
+dependencies = ["numpy>=1.26,<3", "tiktoken>=0.8,<1"]
+
+[project.optional-dependencies]
+cpu = ["torch>=2.6,<3"]
+cuda = ["torch>=2.6,<3"]
+pretrained = ["requests>=2.32,<3", "tensorflow>=2.18,<3", "tqdm>=4.66,<5"]
+
+[project.scripts]
+llm-train = "llm_from_scratch.train:main"
+llm-generate = "llm_from_scratch.generate:main"
+
+[tool.uv]
+conflicts = [[{ extra = "cpu" }, { extra = "cuda" }]]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu126", extra = "cuda" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
